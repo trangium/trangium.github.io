@@ -133,7 +133,9 @@
                 </div>
 
                 Beam width: <input type="number" id="beam" min="1" step="1" value="2048" /> (smaller = faster, larger = shorter solutions)<br>
-                <div id="beam-warnings"></div><br>
+                <div id="beam-warnings"></div>
+
+                <input type="checkbox" id="penalize" /><label for="penalize"> Penalize F2/BL2/BR2</label><br><br>
 
                 <button style="font-family:courier new;font-size:18px" class="button top-button" id="run"><strong>Run</strong></button>
 
@@ -265,6 +267,8 @@
                     stopDots();
                     $('status').textContent = '';
                     setBusy(false);
+                } else if (d.type === 'loading') {
+                    startDots('Loading networks');
                 } else if (d.type === 'solving') {
                     startDots(d.total > 1 ? 'Solving ' + d.index + ' of ' + d.total : 'Solving');
                 } else if (d.type === 'result') {
@@ -330,7 +334,8 @@
                 setBusy(true);
                 $('results').textContent = '';
                 resetStats();
-                worker.postMessage(random ? { type: 'run', mode: 'random', count: count, beams: beams } : { type: 'run', mode: 'given', scramble: scramble, beams: beams });
+                const penalize = $('penalize').checked;
+                worker.postMessage(random ? { type: 'run', mode: 'random', count: count, beams: beams, penalize: penalize } : { type: 'run', mode: 'given', scramble: scramble, beams: beams, penalize: penalize });
             });
 
             setBusy(true);
