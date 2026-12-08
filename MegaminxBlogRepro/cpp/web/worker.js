@@ -6,7 +6,7 @@
 // Messages to the page:    {type:'loading'} (the other solver's networks are being loaded)   {type:'solving', index, total}   then   {type:'result', index, total, ok, ...}   for every solve (as soon as it is done), finally {type:'idle'};   {type:'error', message}
 // A result has: ok, error | a b c (moves per phase, x2 not counted), t1 t2 t3 (seconds), mlp2 mlp3 (full-network states evaluated; phase 1 uses no network), word (solution with x2), inverse (the same word inverted: a scramble of the random state).
 // bump VERSION whenever solver.js / solver.wasm / solver.data / solver_h18.* / randomstate.js are rebuilt: it keeps browsers from mixing a cached old file with a new one
-const VERSION = '24';
+const VERSION = '26';
 importScripts('solver.js?v=' + VERSION, 'randomstate.js?v=' + VERSION);
 
 let M = null, current = null, h18Imported = false;      // one solver in memory at a time: the other one is dropped when the checkbox changes (each holds a model and cheap-scorer tables of a few hundred MB)
