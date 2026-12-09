@@ -135,7 +135,7 @@
                 Beam width: <input type="number" id="beam" min="1" step="1" value="2048" /> (smaller = faster, larger = shorter solutions)<br>
                 <div id="beam-warnings"></div>
 
-                <input type="checkbox" id="penalize" /><label for="penalize"> Penalize F2/BL2/BR2</label><br><br>
+                <input type="checkbox" id="penalize" checked /><label for="penalize"> Penalize F2/BL2/BR2</label><br><br>
 
                 <button style="font-family:courier new;font-size:18px" class="button top-button" id="run"><strong>Run</strong></button>
 
@@ -340,7 +340,7 @@
 
             setBusy(true);
             startDots('Loading networks');
-            worker.postMessage({ type: 'prepare' });
+            worker.postMessage({ type: 'prepare', penalize: $('penalize').checked });
             updateMode();
             updateBeamWarnings();
             resetStats();
