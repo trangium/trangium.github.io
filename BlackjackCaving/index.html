@@ -697,7 +697,7 @@ function renderPuzzles() {
 
                     base         +162
                     shortest     +100
-                    start ≠ V    +100
+                    start        +100
                     time          +42
             */
 
@@ -786,17 +786,14 @@ function renderPuzzles() {
             /*
                 Starting-letter bonus.
 
-                Instead of the long:
-                    "not starting with V"
-
-                use:
-                    "start ≠ V"
+                Awarded when the word still satisfies the clue
+                without its first letter.
             */
 
             if (puzzle.points.startingLetter > 0) {
 
                 addScoreLine(
-                    `start ≠ ${puzzle.rack[0]}`,
+                    `start`,
                     puzzle.points.startingLetter
                 );
             }
@@ -1004,7 +1001,7 @@ function calculatePoints(puzzle, word) {
     */
 
     const startingLetter =
-        word[0] !== puzzle.rack[0]
+        substr(puzzle.rack, word.slice(1))
             ? 250
             : 0;
 

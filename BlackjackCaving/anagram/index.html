@@ -800,11 +800,8 @@ function renderPuzzles() {
             /*
                 Starting-letter bonus.
 
-                Instead of the long:
-                    "not starting with V"
-
-                use:
-                    "start ≠ V"
+                Awarded when the word still satisfies the clue
+                without its first letter.
             */
 
             if (puzzle.points.startingLetter > 0) {
@@ -1017,7 +1014,7 @@ function calculatePoints(puzzle, word) {
         STARTING LETTER
     */
 
-    const startingLetter = puzzle.rack.includes(word[0]) ? 0 : 250;
+    const startingLetter = substr(puzzle.rack, word.slice(1)) ? 250 : 0;
 
 
     /*
