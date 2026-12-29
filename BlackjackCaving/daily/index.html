@@ -661,6 +661,21 @@ function getDailyNumber() {
 
 
 /*
+    From this puzzle number on, the starting bonus is awarded
+    whenever the word still satisfies the clue without its first
+    letter. Earlier puzzles require a different first letter.
+
+    The puzzle number is read once, when the page loads, so it
+    stays the same for the whole game.
+*/
+
+const NEW_START_RULE_PUZZLE = 138;
+
+const USE_NEW_START_RULE =
+    getDailyNumber() >= NEW_START_RULE_PUZZLE;
+
+
+/*
     Deterministic seeded random number generator.
 
     Mulberry32 is small and deterministic.
@@ -1301,7 +1316,9 @@ function renderPuzzles() {
             if (puzzle.points.startingLetter > 0) {
 
                 addScoreLine(
-                    `start ≠ ${puzzle.rack[0]}`,
+                    USE_NEW_START_RULE
+                        ? `start`
+                        : `start ≠ ${puzzle.rack[0]}`,
                     puzzle.points.startingLetter
                 );
             }
@@ -1493,8 +1510,13 @@ function calculatePoints(puzzle, word) {
             : 0;
 
 
+    const getsStartBonus =
+        USE_NEW_START_RULE
+            ? substr(puzzle.rack, word.slice(1))
+            : word[0] !== puzzle.rack[0];
+
     const startingLetter =
-        word[0] !== puzzle.rack[0]
+        getsStartBonus
             ? 250
             : 0;
 
